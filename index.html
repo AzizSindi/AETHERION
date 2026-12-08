@@ -119,6 +119,13 @@ section{padding:clamp(96px,12vw,150px) 0}
 .tile .n{position:absolute;top:clamp(26px,3vw,38px);right:clamp(26px,3vw,38px);font:500 13px var(--mono);color:var(--text3)}
 .claim{margin-top:clamp(56px,7vw,88px)}
 
+/* ---- comparison toggle ---- */
+.seg{display:inline-flex;background:var(--tile2);border-radius:980px;padding:4px;margin-top:28px}
+.seg button{padding:8px 20px;border-radius:980px;font-size:14px;font-weight:500;color:var(--text2);transition:background .25s,color .25s}
+.seg button[aria-selected="true"]{background:var(--text);color:#000}
+.cmp-grid[data-view="ae"] .old,.cmp-grid[data-view="old"] .ae{display:none}
+.cmp-grid[data-view="old"] .tile .k{color:var(--warn)}
+
 /* ---- live demo console ---- */
 .console{margin-top:clamp(48px,6vw,64px);background:var(--tile);border-radius:28px;overflow:hidden}
 .con-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 26px;border-bottom:1px solid var(--line);font-size:14px;color:var(--text2)}
@@ -396,6 +403,24 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:44px 0 36p
         <h3>Intervene</h3><p>Maintenance is scheduled before limit states are reached — the right repair, at the right time, in the right port.</p></div>
     </div>
 
+    <div class="sub-head center">
+      <h2 class="h2 rv">Inspection, <span class="grad">reimagined.</span></h2>
+      <p class="intro rv">Switch views to see how each step changes when a structure is watched continuously instead of surveyed every few years.</p>
+      <div class="seg rv" role="tablist" aria-label="Compare periodic inspection with AETHERION">
+        <button type="button" role="tab" aria-selected="true" aria-controls="cmpGrid" data-v="ae">AETHERION</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="cmpGrid" data-v="old">Periodic inspection</button>
+      </div>
+    </div>
+    <div class="tiles t4 cmp-grid rv" id="cmpGrid" data-view="ae" aria-live="polite">
+      <div class="tile"><p class="k">Monitor</p><h3><span class="ae">Sensor streams</span><span class="old">Scheduled surveys</span></h3>
+        <p><span class="ae">Strain, vibration, corrosion and motion — measured at sea, around the clock.</span><span class="old">Thickness gauging and visual checks every few years, between dry-dockings.</span></p></div>
+      <div class="tile"><p class="k">Diagnose</p><h3><span class="ae">Early detection</span><span class="old">Found at survey</span></h3>
+        <p><span class="ae">Anomalies detected, located and identified the moment they begin.</span><span class="old">Damage is discovered when someone happens to look — often late.</span></p></div>
+      <div class="tile"><p class="k">Predict</p><h3><span class="ae">Remaining useful life</span><span class="old">Fixed allowances</span></h3>
+        <p><span class="ae">Physics and AI project damage growth and the time left before limit states.</span><span class="old">Design margins and fixed intervals stand in for the asset's real condition.</span></p></div>
+      <div class="tile"><p class="k">Intervene</p><h3><span class="ae">Planned maintenance</span><span class="old">Reactive repair</span></h3>
+        <p><span class="ae">Repairs done before failure — in the right port, with the right parts.</span><span class="old">Unplanned repairs and off-hire time when failures finally surface.</span></p></div>
+    </div>
   </div>
 </section>
 
@@ -602,6 +627,15 @@ const lerp=(a,b,t)=>a+(b-a)*t;
   function sweep(){ els.forEach(e=>{ if(!e.classList.contains('in') && e.getBoundingClientRect().top<innerHeight*.96) e.classList.add('in'); }); }
   addEventListener('scroll',()=>requestAnimationFrame(sweep),{passive:true});
   addEventListener('load',sweep);
+})();
+
+/* ---------- Periodic inspection / AETHERION toggle ---------- */
+(function compare(){
+  const grid=$('#cmpGrid'), btns=$$('.seg button');
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    btns.forEach(x=>x.setAttribute('aria-selected',String(x===b)));
+    grid.dataset.view=b.dataset.v;
+  }));
 })();
 
 /* ---------- Hero: Higgsfield-generated autonomous vessel + inspection crawler ---------- */
