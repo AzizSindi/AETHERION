@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AETHERION — Digital Healthcare Engineering for Ships & Offshore Structures</title>
-<meta name="description" content="AETHERION treats engineering structures the way modern medicine treats a patient — continuous monitoring, accurate diagnosis and timely intervention for ships and offshore structures.">
+<title>AETHERION — Maritime Technology for Ships & Offshore Structures</title>
+<meta name="description" content="AETHERION is a maritime technology company enhancing the lifecycle safety, sustainability and operational efficiency of ships and offshore structures through digitalisation, advanced maritime technologies and autonomous systems.">
 <meta name="theme-color" content="#04070d">
-<meta property="og:title" content="AETHERION — Digital Healthcare Engineering">
-<meta property="og:description" content="Lifetime digital healthcare for ships and offshore structures: continuous monitoring, accurate diagnosis and timely intervention.">
+<meta property="og:title" content="AETHERION — Maritime Technology">
+<meta property="og:description" content="Lifecycle safety, sustainability and operational efficiency for ships and offshore structures, through digitalisation, advanced maritime technologies and autonomous systems — including autonomous inspection and autonomous vessels.">
+<script type="importmap">{"imports":{"three":"https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js"}}</script>
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%2304070d'/%3E%3Cpath d='M6 36h12l5-14 9 26 7-22 4 10h15' fill='none' stroke='%233cf2d8' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
-   AETHERION — Digital Healthcare Engineering
+   AETHERION — Maritime Technology
    Design system: abyss ground · pulse cyan (digital/healthy)
    · flatline red (physical/risk) · instrument chrome
    ============================================================ */
@@ -509,6 +510,25 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45
 #toTop:hover{color:var(--pulse)}
 #toTop svg{width:14px;height:14px}
 
+/* ---- mission ---- */
+.mis-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2.4rem,6vw,6rem);align-items:end}
+.mis-statement{font:500 clamp(1.15rem,2vw,1.5rem)/1.55 var(--fd);letter-spacing:-.005em;color:var(--bone);max-width:44ch}
+.mis-statement em{font-family:var(--fs);font-style:italic;font-weight:400;color:var(--pulse)}
+.mis-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:3.6rem}
+.mcard{position:relative;background:var(--abyss);padding:2.1rem 1.9rem;overflow:hidden;transition:background .4s ease}
+.mcard::before{content:'';position:absolute;top:0;left:0;height:2px;width:0;background:var(--pulse);box-shadow:0 0 10px var(--pulse);transition:width .55s cubic-bezier(.7,0,.3,1)}
+.mcard:hover{background:#081020}
+.mcard:hover::before{width:100%}
+.mcard .tag{font:500 .56rem var(--fm);letter-spacing:.28em;text-transform:uppercase;color:var(--pulse)}
+.mcard h3{font:700 1.45rem var(--fd);margin:1rem 0 .6rem}
+.mcard p{font-size:.87rem;color:var(--haze);line-height:1.65}
+.mis-out-l{margin-top:3.4rem;font:500 .62rem var(--fm);letter-spacing:.28em;text-transform:uppercase;color:var(--faint)}
+.mis-outcomes{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:1rem}
+.mout{padding:1.4rem 1.4rem 0 0}
+.mout+.mout{padding-left:1.4rem;border-left:1px solid var(--line)}
+.mout b{display:block;font:500 1.02rem var(--fd);margin-bottom:.4rem}
+.mout span{font-size:.82rem;color:var(--haze);line-height:1.6}
+
 /* ---- responsive ---- */
 @media (min-width:861px){
   #system{height:100svh;display:flex;flex-direction:column;justify-content:center;padding:0}
@@ -517,6 +537,10 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45
   .concept-grid,.origin-grid,.res-grid{grid-template-columns:1fr}
   .concept-sticky,.origin-sticky{position:static}
   .apps-grid{grid-template-columns:repeat(2,1fr)}
+  .mis-grid{grid-template-columns:1fr;align-items:start}
+  .mis-outcomes{grid-template-columns:repeat(2,1fr)}
+  .mout:nth-child(3){padding-left:0;border-left:0}
+  .mout:nth-child(n+3){margin-top:1.2rem}
 }
 @media (max-width:980px){
   .nav-links,.nav .nav-cta{display:none}
@@ -531,7 +555,7 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45
   .sys-head,.sys-track{padding-left:0;padding-right:0}
   #system .sys-head{padding:0}
   #system .container-x{width:min(1360px,100% - 2*var(--pad));margin-inline:auto}
-  .fail-cards{grid-template-columns:1fr}
+  .fail-cards,.mis-cards{grid-template-columns:1fr}
   .con-grid{grid-template-columns:repeat(2,1fr)}
   .metric:nth-child(3){border-left:0}
   .metric:nth-child(n+3){border-top:1px solid var(--line)}
@@ -588,7 +612,7 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45
     </svg>
     <div class="loader-meta">
       <div class="loader-lines">
-        <span class="ll">AETHERION <b>·</b> DIGITAL HEALTHCARE ENGINEERING</span>
+        <span class="ll">AETHERION <b>·</b> MARITIME TECHNOLOGY</span>
         <span class="ll">CALIBRATING SENSORS <b>···</b> SYNCING TWIN</span>
         <span class="ll">ACQUIRING STRUCTURAL <b>PULSE</b></span>
       </div>
@@ -602,9 +626,10 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45
   <div class="nav-inner">
     <a class="logo" href="#hero" aria-label="AETHERION — back to top">
       <span class="logo-dot" aria-hidden="true"></span>
-      <span><b>AETHERION</b><small>Digital Healthcare Eng.</small></span>
+      <span><b>AETHERION</b><small>Maritime Technology</small></span>
     </a>
     <nav class="nav-links" aria-label="Primary">
+      <a href="#mission" data-scramble>Mission</a>
       <a href="#concept" data-scramble>Concept</a>
       <a href="#challenge" data-scramble>Challenge</a>
       <a href="#system" data-scramble>System</a>
@@ -621,6 +646,7 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45
 </header>
 
 <div class="menu" id="menu" aria-hidden="true">
+  <a href="#mission"><span>Mission</span><span class="mono">What we do</span></a>
   <a href="#concept"><span>Concept</span><span class="mono">The analogy</span></a>
   <a href="#challenge"><span>Challenge</span><span class="mono">Why it matters</span></a>
   <a href="#system"><span>System</span><span class="mono">Sensor → decision</span></a>
@@ -639,14 +665,14 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45
   <canvas id="hull" aria-hidden="true"></canvas>
 
   <div class="container hero-inner">
-    <p class="eyebrow hero-eyebrow" data-hero>Digital Healthcare Engineering</p>
+    <p class="eyebrow hero-eyebrow" data-hero>Maritime technology</p>
     <h1 data-hero-h1>
-      <span class="h-line">Every structure</span><br>
-      <span class="h-line">has a <em>heartbeat.</em></span>
+      <span class="h-line">Safer, cleaner,</span><br>
+      <span class="h-line">smarter <em>at sea.</em></span>
     </h1>
-    <p class="hero-sub" data-hero>AETHERION gives ships and offshore structures lifetime digital healthcare — continuous monitoring, accurate diagnosis and timely intervention, from sensors at sea to decisions on shore, long before failure.</p>
+    <p class="hero-sub" data-hero>AETHERION enhances the lifecycle safety, sustainability and operational efficiency of ships and offshore structures through digitalisation, advanced maritime technologies and autonomous systems — including autonomous inspection and autonomous vessels.</p>
     <div class="hero-ctas" data-hero>
-      <span class="magnetic"><a class="btn" href="#concept">Explore the framework <span class="b-arrow">→</span></a></span>
+      <span class="magnetic"><a class="btn" href="#mission">What we do <span class="b-arrow">→</span></a></span>
       <span class="magnetic"><a class="btn btn-ghost" href="#console">See it respond</a></span>
     </div>
     <div class="hero-stats" data-hero>
@@ -674,6 +700,7 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45
       <span class="tele"><span class="live-dot"></span>Vessel <b>AETHERION-01</b> · North Sea</span>
       <span class="tele">Hull integrity <b id="teleHull">98.6%</b></span>
       <span class="tele">Peak stress <b id="teleStress">142 MPa</b></span>
+      <span class="tele">Inspection <b>Autonomous</b> · hull scan</span>
       <span class="tele">Link <b>▮▮▮▮▮</b> shore</span>
       <span class="tele">Watch <b>24 / 7 / 365</b></span>
     </div>
@@ -684,19 +711,58 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45
 <div class="marquee" aria-hidden="true">
   <div class="marq-track">
     <div class="marq-seg">
-      <span>Monitor</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v16M4 12h16"/></svg>
-      <span>Diagnose</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v16M4 12h16"/></svg>
-      <span>Predict</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v16M4 12h16"/></svg>
-      <span>Intervene</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v16M4 12h16"/></svg>
+      <span>Digitalise</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v16M4 12h16"/></svg>
+      <span>Inspect</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v16M4 12h16"/></svg>
+      <span>Navigate</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v16M4 12h16"/></svg>
+      <span>Extend life</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v16M4 12h16"/></svg>
     </div>
     <div class="marq-seg">
-      <span>Monitor</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v16M4 12h16"/></svg>
-      <span>Diagnose</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v16M4 12h16"/></svg>
-      <span>Predict</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v16M4 12h16"/></svg>
-      <span>Intervene</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v16M4 12h16"/></svg>
+      <span>Digitalise</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v16M4 12h16"/></svg>
+      <span>Inspect</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v16M4 12h16"/></svg>
+      <span>Navigate</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v16M4 12h16"/></svg>
+      <span>Extend life</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4v16M4 12h16"/></svg>
     </div>
   </div>
 </div>
+
+<!-- ============ MISSION ============ -->
+<section class="act" id="mission">
+  <div class="container">
+    <div class="mis-grid">
+      <div>
+        <p class="eyebrow" data-reveal>Mission</p>
+        <h2 class="h2" data-split>Digitalisation is the <em>enabler.</em></h2>
+      </div>
+      <p class="mis-statement" data-reveal>Digitalisation is a fundamental enabler of the <em>safe, reliable and practical</em> adoption of emerging maritime technologies — while also supporting decarbonisation, operational optimisation, asset life extension and reduced lifecycle costs.</p>
+    </div>
+
+    <div class="mis-cards" data-reveal-group>
+      <div class="mcard">
+        <span class="tag">Foundation</span>
+        <h3>Digitalisation</h3>
+        <p>Sensors, data links and digital twins that follow each ship and offshore structure through its whole life — design, operation, ageing and life extension.</p>
+      </div>
+      <div class="mcard">
+        <span class="tag">Capability</span>
+        <h3>Advanced maritime technologies</h3>
+        <p>Structural health monitoring, physics-based prognosis and AI-driven diagnosis, brought from published research into practical use at sea.</p>
+      </div>
+      <div class="mcard">
+        <span class="tag">Autonomy</span>
+        <h3>Autonomous systems</h3>
+        <p>Autonomous inspection and autonomous vessels — made safe and reliable by the digital twin that sees what they see and checks what they do.</p>
+      </div>
+    </div>
+
+    <p class="mis-out-l" data-reveal>What it delivers across the lifecycle</p>
+    <div class="mis-outcomes" data-reveal-group>
+      <div class="mout"><b>Decarbonisation</b><span>Leaner operation and fewer unplanned voyages to dry dock.</span></div>
+      <div class="mout"><b>Operational optimisation</b><span>Decisions made on the asset's real condition, not the calendar.</span></div>
+      <div class="mout"><b>Asset life extension</b><span>Remaining life known and defended, detail by detail.</span></div>
+      <div class="mout"><b>Reduced lifecycle cost</b><span>Maintenance planned, not panicked — the right repair, at the right time.</span></div>
+    </div>
+  </div>
+</section>
 
 <!-- ============ CONCEPT ============ -->
 <section class="act" id="concept">
@@ -719,9 +785,9 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45
 
     <div class="concept-grid">
       <div class="concept-sticky">
-        <p class="eyebrow" data-reveal>The concept</p>
+        <p class="eyebrow" data-reveal>Our method</p>
         <h2 class="h2" data-split>Treat the ship like a <em>patient.</em></h2>
-        <p class="lead" data-reveal>Modern medicine keeps people alive through continuous observation, early diagnosis and timely treatment. Digital Healthcare Engineering applies the same discipline to steel — across the entire life of a structure, not just at scheduled check-ups.</p>
+        <p class="lead" data-reveal>Modern medicine keeps people alive through continuous observation, early diagnosis and timely treatment. Digital Healthcare Engineering, the method at the core of AETHERION, applies the same discipline to steel — across the entire life of a structure, not just at scheduled check-ups.</p>
       </div>
       <div>
         <div class="pairs-head" aria-hidden="true">
@@ -1054,7 +1120,7 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45
       <div class="t-item" data-reveal>
         <span class="t-year">Today</span>
         <h3>AETHERION</h3>
-        <p>The framework becomes a product: one platform for the lifetime healthcare of ships and offshore structures — sensors, twin, diagnosis and decisions in a single loop.</p>
+        <p>The framework becomes a maritime technology company: digitalisation, advanced maritime technologies and autonomous systems — autonomous inspection and autonomous vessels — for the whole life of ships and offshore structures.</p>
       </div>
     </div>
   </div>
@@ -1155,10 +1221,11 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45
   <div class="container foot-grid">
     <a class="logo" href="#hero">
       <span class="logo-dot" aria-hidden="true"></span>
-      <span><b>AETHERION</b><small>Digital Healthcare Eng.</small></span>
+      <span><b>AETHERION</b><small>Maritime Technology</small></span>
     </a>
     <canvas id="footScope" aria-hidden="true"></canvas>
     <nav class="foot-links" aria-label="Footer">
+      <a href="#mission">Mission</a>
       <a href="#concept">Concept</a>
       <a href="#system">System</a>
       <a href="#applications">Applications</a>
@@ -1170,7 +1237,7 @@ body.menu-open .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45
     </button>
   </div>
   <div class="container">
-    <p class="foot-note" style="margin-top:1.6rem">© 2026 AETHERION — Digital Healthcare Engineering · Continuous monitoring, accurate diagnosis, timely intervention · Concept rooted in the DHE research framework (proposed 2021)</p>
+    <p class="foot-note" style="margin-top:1.6rem">© 2026 AETHERION — Maritime Technology · Lifecycle safety, sustainability and operational efficiency for ships and offshore structures · Built on the Digital Healthcare Engineering research framework (proposed 2021)</p>
   </div>
 </footer>
 
@@ -1269,23 +1336,89 @@ async function initHero3D(){
     supWire.position.copy(sup.position);g.add(supWire);
     return g;
   }
-  const hull=makeHull();
-  scene.add(hull);
-
-  // Floating diagnostic "sensor" nodes pulsing across the hull
-  const sensorPositions=[
-    [-5.5,.05,1.6],[-3,.05,-1.9],[-.5,.05,2.1],[2.2,.05,-1.5],
-    [4.6,.05,1.2],[-4.2,.7,0],[1.7,.7,1.2],[3.6,.05,-1.9]
-  ];
-  const sensors=new THREE.Group();
-  const sensorMat=new THREE.MeshBasicMaterial({color:0x3cf2d8});
-  sensorPositions.forEach(([x,y,z],i)=>{
+  // Hero subject: the Higgsfield-generated autonomous vessel, inspected by an autonomous crawler.
+  // Falls back to the procedural hull if the models cannot be loaded.
+  const hull=new THREE.Group();          // rotates (existing motion)
+  const stage=new THREE.Group();         // positions the subject in the frame
+  stage.add(hull); scene.add(stage);
+  scene.add(new THREE.HemisphereLight(0x9ee8f0,0x02060c,1.1));
+  const sun=new THREE.DirectionalLight(0xd6f6f6,.8); sun.position.set(-6,12,10); scene.add(sun);
+  const rimL=new THREE.DirectionalLight(0x3cf2d8,.55); rimL.position.set(10,4,-12); scene.add(rimL);
+  function styleModel(root,edgeOp,edgeAngle){
+    root.traverse(o=>{
+      if(!o.isMesh) return;
+      o.material=new THREE.MeshStandardMaterial({color:0x0f2436,roughness:.6,metalness:.4,emissive:0x041826,emissiveIntensity:.7,transparent:true,opacity:.92});
+      o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,edgeAngle||30),new THREE.LineBasicMaterial({color:0x3cf2d8,transparent:true,opacity:edgeOp})));
+    });
+  }
+  const SHIP_L=11;                        // vessel length in scene units
+  let side=null;                          // hull side profile: x -> outer z, at lower-hull height
+  const sensors=new THREE.Group(); hull.add(sensors);
+  const sensorMat=new THREE.MeshBasicMaterial({color:0x3cf2d8,transparent:true});
+  function addSensor(x,y,z,i){
     const s=new THREE.Mesh(new THREE.SphereGeometry(.07,12,12),sensorMat.clone());
-    s.position.set(x,y,z);
-    s.userData.phase=i*0.65;
-    sensors.add(s);
-  });
-  scene.add(sensors);
+    s.position.set(x,y,z); s.userData.phase=i*0.65; sensors.add(s); return s;
+  }
+  function useProcedural(){
+    if(hull.userData.ready) return; hull.userData.ready=true;
+    hull.add(makeHull());
+    [[-5.5,.05,1.6],[-3,.05,-1.9],[-.5,.05,2.1],[2.2,.05,-1.5],[4.6,.05,1.2],[-4.2,.7,0],[1.7,.7,1.2],[3.6,.05,-1.9]]
+      .forEach(([x,y,z],i)=>addSensor(x,y,z,i));
+  }
+  const crawler=new THREE.Group(); crawler.visible=false; hull.add(crawler);
+  let robotReady=false;
+  const scanPos=new Float32Array(6), scanGeo=new THREE.BufferGeometry();
+  scanGeo.setAttribute('position',new THREE.BufferAttribute(scanPos,3));
+  const scanBeam=new THREE.Line(scanGeo,new THREE.LineBasicMaterial({color:0xffb454,transparent:true,opacity:0}));
+  scanBeam.frustumCulled=false; hull.add(scanBeam);
+  let scanTarget=null;
+
+  (async()=>{
+    let GLTFLoader=null;
+    try{ ({GLTFLoader}=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js')); }
+    catch(e){ console.warn('GLTFLoader unavailable',e); useProcedural(); return; }
+    const gl=new GLTFLoader();
+    const load=u=>new Promise((res,rej)=>gl.load(u,res,undefined,rej));
+    const fallback=setTimeout(useProcedural,9000);
+    try{
+      const g=await load('models/vessel.glb');
+      if(hull.userData.ready) return; hull.userData.ready=true; clearTimeout(fallback);
+      const o=g.scene; styleModel(o,.4,24);
+      const wrap=new THREE.Group(); wrap.add(o);
+      let b=new THREE.Box3().setFromObject(wrap), sz=b.getSize(new THREE.Vector3());
+      if(sz.z>sz.x) o.rotation.y=Math.PI/2;                     // long axis along x
+      b=new THREE.Box3().setFromObject(wrap); sz=b.getSize(new THREE.Vector3());
+      wrap.scale.setScalar(SHIP_L/sz.x);
+      b=new THREE.Box3().setFromObject(wrap);
+      const c=b.getCenter(new THREE.Vector3());
+      wrap.position.set(-c.x,-b.min.y-1.6,-c.z);                // keel at y=-1.6, like the old hull
+      hull.add(wrap); wrap.updateMatrixWorld(true);
+      // side profile of the lower hull, from the mesh itself
+      const bb=new THREE.Box3().setFromObject(wrap), H=bb.max.y-bb.min.y;
+      const yLo=bb.min.y+H*.12, yHi=bb.min.y+H*.32, NB=32, zp=new Array(NB).fill(-1), zn=new Array(NB).fill(-1), v=new THREE.Vector3();
+      wrap.traverse(m=>{ if(!m.isMesh) return; const pa=m.geometry.attributes.position;
+        for(let i=0;i<pa.count;i++){ v.fromBufferAttribute(pa,i).applyMatrix4(m.matrixWorld);
+          if(v.y<yLo||v.y>yHi) continue; const k=clamp(Math.floor((v.x-bb.min.x)/(bb.max.x-bb.min.x)*NB),0,NB-1);
+          if(v.z>zp[k]) zp[k]=v.z; if(-v.z>zn[k]) zn[k]=-v.z; } });
+      const prof=(arr,x)=>{ const f=clamp((x-bb.min.x)/(bb.max.x-bb.min.x)*NB-.5,0,NB-1.001), i=Math.floor(f);
+        const a=arr[i]>0?arr[i]:0, d=arr[i+1]>0?arr[i+1]:a; return lerp(a,d,f-i); };
+      side={zp:x=>prof(zp,x), zn:x=>prof(zn,x), y:(yLo+yHi)/2, x0:bb.min.x, x1:bb.max.x};
+      // sensors on both sides of the hull and along the deck edge
+      const xs=[-5.2,-2.6,0,2.4,4.6], yDeck=bb.min.y+H*.42;
+      xs.forEach((x,i)=>{ addSensor(x,side.y,side.zp(x)+.03,i); addSensor(x+1.1,side.y,-side.zn(x+1.1)-.03,i+5); });
+      [-3.8,1.2].forEach((x,i)=>addSensor(x,yDeck,side.zp(x)*.92,i+10));
+      scanTarget=sensors.children[4];                           // amidships, viewer's side
+    }catch(e){ console.warn('vessel model failed',e); clearTimeout(fallback); useProcedural(); return; }
+    try{
+      const g=await load('models/robot.glb');
+      const o=g.scene; styleModel(o,.55,38);
+      const w=new THREE.Group(); w.add(o);
+      let b=new THREE.Box3().setFromObject(w); const s=.95/b.getSize(new THREE.Vector3()).y; w.scale.setScalar(s);
+      b=new THREE.Box3().setFromObject(w); o.position.sub(b.getCenter(new THREE.Vector3()).divideScalar(s));
+      w.rotation.x=Math.PI/2;                                    // legs onto the hull plating
+      crawler.add(w); robotReady=true;
+    }catch(e){ console.warn('crawler model failed',e); }
+  })();
 
   // ECG ribbon orbiting above ship (heartbeat made spatial)
   const ribbonPts=[];
@@ -1293,7 +1426,6 @@ async function initHero3D(){
   for(let i=0;i<RL;i++){
     const t=i/RL;
     const x=(t-0.5)*22;
-    // ECG-like waveform
     const tt=(t*8)%1;
     let v=0;
     if(tt<.42) v=Math.sin(tt*Math.PI*2.4)*.04;
@@ -1302,15 +1434,15 @@ async function initHero3D(){
     else if(tt<.54) v=-.42;
     else if(tt<.58) v=.05;
     else v=Math.sin(tt*Math.PI*2.4)*.04;
-    const y=2.8+v*.6;
+    const y=3.4+v*.6;
     const z=Math.sin(t*Math.PI*2)*1.2;
     ribbonPts.push(new THREE.Vector3(x,y,z));
   }
   const ribbonGeo=new THREE.BufferGeometry().setFromPoints(ribbonPts);
-  const ribbon=new THREE.Line(ribbonGeo,new THREE.LineBasicMaterial({color:0x3cf2d8,transparent:true,opacity:.55}));
-  scene.add(ribbon);
+  const ribbon=new THREE.Line(ribbonGeo,new THREE.LineBasicMaterial({color:0x3cf2d8,transparent:true,opacity:.45}));
+  stage.add(ribbon);
 
-  // Resize
+  // Resize: on wide screens the vessel sits right of the headline
   function resize(){
     const w=canvas.clientWidth,h=canvas.clientHeight;
     if(canvas.width!==Math.floor(w*devicePixelRatio)||canvas.height!==Math.floor(h*devicePixelRatio)){
@@ -1318,6 +1450,10 @@ async function initHero3D(){
     }
     cam.aspect=w/h;
     cam.updateProjectionMatrix();
+    const a=cam.aspect;
+    stage.position.x=a>1.25?Math.min(5.2,(a-1)*6.5):0;
+    stage.position.y=a<1?-1.2:-.4;
+    stage.position.z=a<1?-9:a>1.25?-5:-7;
   }
   resize();
   addEventListener('resize',resize,{passive:true});
@@ -1329,20 +1465,45 @@ async function initHero3D(){
     ty=(e.clientY/innerHeight-.5);
   },{passive:true});
 
+  // Crawler: traverse the hull side, stop amidships to scan a sensor, carry on, repeat
+  function animateCrawler(t){
+    if(!side||!robotReady){ return; }
+    const c=t%26; let x, scan=0;
+    const xa=side.x0*.72, xm=scanTarget?scanTarget.position.x:0, xb=side.x1*.72;
+    if(c<9) x=lerp(xa,xm,c/9);
+    else if(c<13){ x=xm; scan=c-9; }
+    else if(c<22) x=lerp(xm,xb,(c-13)/9);
+    else x=lerp(xb,xa,(c-22)/4);
+    const back=c>=22;
+    crawler.visible=!back;
+    crawler.position.set(x, side.y+.35+(scan?0:Math.sin(t*7)*.03), side.zp(x)+.32);
+    const bo=scan>0?(.45+.5*Math.abs(Math.sin(scan*9)))*Math.min(1,scan*2,(4-scan)*2):0;
+    scanBeam.material.opacity=bo;
+    if(scanTarget){
+      scanPos[0]=crawler.position.x; scanPos[1]=crawler.position.y; scanPos[2]=crawler.position.z+.15;
+      scanPos[3]=scanTarget.position.x; scanPos[4]=scanTarget.position.y; scanPos[5]=scanTarget.position.z;
+      scanGeo.attributes.position.needsUpdate=true;
+      scanTarget.userData.scan=bo;
+    }
+  }
+
   let t0=performance.now();
   function frame(){
     const t=(performance.now()-t0)/1000;
     cx=lerp(cx,tx,.06);
     cy=lerp(cy,ty,.06);
-    hull.rotation.y=t*0.14 + cx*0.6;
-    hull.rotation.x=-0.18 + cy*0.18;
+    hull.rotation.y=-0.55+Math.sin(t*0.12)*0.75 + cx*0.6;
+    hull.rotation.x=0.12 + cy*0.18;
     hull.position.y=Math.sin(t*0.8)*0.16;
+    hull.rotation.z=Math.sin(t*0.9)*0.025;
     ribbon.rotation.y = -t*0.22;
+    animateCrawler(t);
     sensors.children.forEach((s,i)=>{
       const k=(Math.sin(t*2.2+s.userData.phase)+1)/2;
-      s.scale.setScalar(.7+k*1.4);
+      const sc=s.userData.scan||0;
+      s.scale.setScalar(.7+k*1.4+sc*1.6);
+      s.material.color.setHex(sc>.05?0xffb454:0x3cf2d8);
       s.material.opacity=.4+k*.6;
-      s.material.transparent=true;
     });
     renderer.render(scene,cam);
     requestAnimationFrame(frame);

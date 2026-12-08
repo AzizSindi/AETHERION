@@ -1,6 +1,8 @@
 # AETHERION
 
-A single-page site for **AETHERION** — a productised vision of **Digital Healthcare Engineering (DHE)**: lifetime digital healthcare for ships and offshore structures through continuous monitoring, accurate diagnosis, and timely intervention.
+A single-page site for **AETHERION**, a maritime technology company enhancing the lifecycle safety, sustainability and operational efficiency of ships and offshore structures through digitalisation, advanced maritime technologies and autonomous systems (autonomous inspection and autonomous vessels). Its method is **Digital Healthcare Engineering (DHE)**: continuous monitoring, accurate diagnosis and timely intervention.
+
+The hero loads three.js and the GLB models from CDNs/`models/`, so serve it over HTTP (GitHub Pages, or `python -m http.server`); opened as a local file it falls back to the procedural hull.
 
 The page is **fully self-contained**. `index.html` has all CSS, JavaScript, and the hero image (embedded as a base64 data URI) inlined into the single file, so it works both as a local file you can double-click and as a GitHub Pages site with zero build step.
 
@@ -10,6 +12,8 @@ The page is **fully self-contained**. `index.html` has all CSS, JavaScript, and 
 |---|---|
 | `index.html` | The entire site — open it directly in a browser, or deploy as-is. |
 | `assets/hero-ship-dhe.jpg` | Standalone copy of the hero image. Used for the social-share (Open Graph) preview, and available if you'd prefer to link the image externally (see below). |
+| `models/vessel.glb` | Hero 3D model: autonomous cargo vessel (Higgsfield, Tripo text-to-3D, untextured; restyled in-page as a digital twin). |
+| `models/robot.glb` | Autonomous inspection crawler that scans the hull in the hero (Higgsfield; shared with azizsindi.github.io). |
 | `.nojekyll` | Tells GitHub Pages to serve the files as-is and skip Jekyll processing. |
 
 ## Deploy to GitHub Pages
