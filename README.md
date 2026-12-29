@@ -11,7 +11,7 @@ The page is **fully self-contained**. `index.html` has all CSS, JavaScript, and 
 | File | Purpose |
 |---|---|
 | `index.html` | The entire site — open it directly in a browser, or deploy as-is. |
-| `media/containership-twin.mp4`, `media/containership-twin-720.mp4` | The containership digital twin video (66 s, silent): 1080p, and 720p for small screens. |
+| `media/containership-twin.mp4`, `media/containership-twin-720.mp4` | The containership digital twin video (69 s, silent): 1080p, and 720p for small screens. |
 | `media/containership-twin-poster.jpg` | Still shown before the video plays. |
 | `media/share.jpg` | Social-share (Open Graph) image. |
 | `media/mark.webp`, `media/icon.png` | The AETHERION "A" mark for the nav and footer, and the browser icon. |
