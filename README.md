@@ -11,7 +11,11 @@ The page is **fully self-contained**. `index.html` has all CSS, JavaScript, and 
 | File | Purpose |
 |---|---|
 | `index.html` | The entire site — open it directly in a browser, or deploy as-is. |
-| `assets/hero-ship-dhe.jpg` | Standalone copy of the hero image. Used for the social-share (Open Graph) preview, and available if you'd prefer to link the image externally (see below). |
+| `media/containership-twin.mp4`, `media/containership-twin-720.mp4` | The containership digital twin video (65 s, silent): 1080p, and 720p for small screens. |
+| `media/containership-twin-poster.jpg` | Still shown before the video plays. |
+| `media/share.jpg` | Social-share (Open Graph) image. |
+| `media/mark.webp`, `media/icon.png` | The AETHERION "A" mark for the nav and footer, and the browser icon. |
+| `hero-ship-dhe.jpg` | Earlier hero image; no longer used by the page. |
 | `models/vessel.glb` | Hero 3D model: autonomous cargo vessel (Higgsfield, Tripo text-to-3D, untextured; restyled in-page as a digital twin). |
 | `models/robot.glb` | Autonomous inspection crawler that scans the hull in the hero (Higgsfield; shared with azizsindi.github.io). |
 | `.nojekyll` | Tells GitHub Pages to serve the files as-is and skip Jekyll processing. |
