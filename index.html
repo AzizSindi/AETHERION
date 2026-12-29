@@ -710,7 +710,7 @@ const lerp=(a,b,t)=>a+(b-a)*t;
   v.controls=false; bar.hidden=false;
 
   function paint(){
-    const d=v.duration||65.1, t=v.currentTime;
+    const d=v.duration||66, t=v.currentTime;
     let cur=0; starts.forEach((s,i)=>{ if(t>=s-.05) cur=i; });
     chaps.forEach((c,i)=>{
       const a=starts[i], b=i+1<starts.length?starts[i+1]:d;
