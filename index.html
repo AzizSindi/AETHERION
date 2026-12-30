@@ -121,7 +121,7 @@ section{padding:clamp(96px,12vw,150px) 0}
 .round .solid{fill:currentColor;stroke:none}
 .round .i-play,.film-on .round .i-pause{display:block}
 .round .i-pause,.film-on .round .i-play{display:none}
-.chaps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.8vw,24px);list-style:none}
+.chaps{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(14px,1.8vw,24px);list-style:none}
 .chap{display:block;width:100%;text-align:left}
 .chap .bar{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;margin-bottom:14px}
 .chap .bar i{display:block;height:100%;background:var(--accent);border-radius:3px;transform:scaleX(0);transform-origin:left}
@@ -246,6 +246,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:44px 0 36p
   .film{aspect-ratio:4/3}
   .film-bar{grid-template-columns:44px 44px 1fr}
   .chaps{grid-row:2;grid-column:1/-1;grid-template-columns:1fr 1fr;row-gap:24px}
+  .chaps li:last-child{grid-column:1/-1}
   .film-note{flex-direction:column}
   .lines{grid-template-columns:1fr}
   .hl{padding-bottom:6px}
@@ -336,7 +337,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:44px 0 36p
   </div>
   <div class="film-wrap" id="filmWrap">
     <div class="film" id="film">
-      <video id="filmV" muted loop playsinline controls preload="none" poster="media/containership-twin-poster.jpg" width="1920" height="1080" aria-label="Screen recording of the AETHERION containership digital twin: the ship at sea, its hull coloured by stress, the water it disturbs, and the structure cut open. No sound.">
+      <video id="filmV" muted loop playsinline controls preload="none" poster="media/containership-twin-poster.jpg" width="1920" height="1080" aria-label="Screen recording of the AETHERION containership digital twin: the ship at sea, its hull coloured by stress, the water it disturbs, the structure cut open, and the physics-grounded digital twin with its strength and safety readings. No sound.">
         <source src="media/containership-twin-720.mp4" type="video/mp4" media="(max-width:834px)">
         <source src="media/containership-twin.mp4" type="video/mp4">
       </video>
@@ -351,6 +352,7 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:44px 0 36p
         <li><button class="chap" type="button" data-t="8.6"><span class="bar"><i></i></span><b>The stress</b><span class="d">Red is stretched. Blue is squeezed.</span></button></li>
         <li><button class="chap" type="button" data-t="30.6"><span class="bar"><i></i></span><b>The water</b><span class="d">How the hull disturbs the sea.</span></button></li>
         <li><button class="chap" type="button" data-t="40.7"><span class="bar"><i></i></span><b>The inside</b><span class="d">Cut open, end to end and side to side.</span></button></li>
+        <li><button class="chap" type="button" data-t="63"><span class="bar"><i></i></span><b>The physics</b><span class="d">Load, strength and what comes next.</span></button></li>
       </ol>
       <button class="round" id="filmFull" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9.5v-5h5M19.5 14.5v5h-5M14.5 4.5h5v5M9.5 19.5h-5v-5"/></svg></button>
     </div>
@@ -358,6 +360,10 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:44px 0 36p
       <p>Development build using live, site-specific data on a representative route. Stresses and loads from high-fidelity simulation; motion and bending exaggerated for visibility. Map data: EMODnet (CC BY 4.0, simplified) and Rijkswaterstaat.</p>
       <a href="https://www.linkedin.com/feed/update/urn:li:activity:7542588868374597632/" target="_blank" rel="noopener">View on LinkedIn&nbsp;↗</a>
     </div>
+  </div>
+  <div class="read center sub-head">
+    <h3 class="h3 rv">A Physics-Grounded <span class="grad">Digital&nbsp;Twin.</span></h3>
+    <p class="intro rv">How much load the hull carries. How much it can take. How certain the answer is. Each is calculated from the ship's own structure and the sea around it, with methods from research at UCL and established practice in naval architecture and marine engineering.</p>
   </div>
   <div class="wrap">
     <div class="lines">
@@ -710,7 +716,7 @@ const lerp=(a,b,t)=>a+(b-a)*t;
   v.controls=false; bar.hidden=false;
 
   function paint(){
-    const d=v.duration||69, t=v.currentTime;
+    const d=v.duration||80, t=v.currentTime;
     let cur=0; starts.forEach((s,i)=>{ if(t>=s-.05) cur=i; });
     chaps.forEach((c,i)=>{
       const a=starts[i], b=i+1<starts.length?starts[i+1]:d;
