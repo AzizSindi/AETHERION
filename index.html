@@ -224,6 +224,16 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:44px 0 36p
 .f-cols a:hover{color:var(--text);text-decoration:underline}
 .f-bottom{padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
+.f-bottom button{color:var(--text2);text-align:left}
+.f-bottom button:hover{color:var(--text);text-decoration:underline}
+
+/* ---- cookie notice ---- */
+.consent{position:fixed;left:22px;bottom:22px;z-index:50;width:min(380px,100% - 44px);padding:20px 22px;border-radius:18px;background:rgba(28,29,33,.94);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border:1px solid var(--line);font-size:14px;line-height:1.5;color:var(--text2)}
+.consent[hidden]{display:none}
+.consent a{color:var(--text);text-decoration:underline;text-underline-offset:2px}
+.consent div{display:flex;gap:10px;margin-top:14px}
+.consent .btn{flex:1}
+
 /* ---- reveal ---- */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform 1s cubic-bezier(.22,1,.36,1)}
 .js .rv.in{opacity:1;transform:none}
@@ -667,9 +677,54 @@ footer{background:var(--bg2);border-top:1px solid var(--line);padding:44px 0 36p
     <div class="f-bottom">
       <span>© 2026 AETHERION. All rights reserved.</span>
       <span>Built on the Digital Healthcare Engineering research framework (proposed 2021).</span>
+      <button type="button" id="cookieSet">Cookie settings</button>
     </div>
   </div>
 </footer>
+
+<!-- ============ COOKIE NOTICE ============ -->
+<section class="consent" id="consent" role="region" aria-label="Cookie notice" hidden>
+  <p>May we use Google Analytics cookies to see how this site is used? They stay off unless you accept. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses this data</a></p>
+  <div><button class="btn sm ghost" type="button" data-c="no">Decline</button><button class="btn sm ghost" type="button" data-c="yes">Accept</button></div>
+</section>
+<script>
+/* Google Analytics: loaded only after the visitor accepts, and only on the live site */
+(function(){
+'use strict';
+const ID='G-F10ZEWT59R', KEY='aetherion-analytics', box=document.getElementById('consent');
+const live=/^(www\.)?aetherion-dhe\.com$/.test(location.hostname);
+let loaded=false, choice=null;
+try{ choice=localStorage.getItem(KEY); }catch(e){}
+function on(){
+  window['ga-disable-'+ID]=false;
+  if(loaded||!live) return;
+  loaded=true;
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){ dataLayer.push(arguments); };
+  gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('js',new Date());
+  gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+  const s=document.createElement('script');
+  s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+ID;
+  document.head.appendChild(s);
+}
+function off(){
+  window['ga-disable-'+ID]=true;
+  document.cookie.split(';').forEach(c=>{
+    const n=c.split('=')[0].trim();
+    if(/^_ga(_|$)/.test(n)) ['','; domain='+location.hostname,'; domain=.'+location.hostname.replace(/^www\./,'')].forEach(d=>{ document.cookie=n+'=; path=/; max-age=0'+d; });
+  });
+}
+box.addEventListener('click',e=>{
+  const b=e.target.closest('[data-c]'); if(!b) return;
+  choice=b.dataset.c; box.hidden=true;
+  try{ localStorage.setItem(KEY,choice); }catch(e){}
+  choice==='yes'?on():off();
+});
+document.getElementById('cookieSet').addEventListener('click',()=>{ box.hidden=false; box.querySelector('button').focus(); });
+if(choice==='yes') on(); else if(choice!=='no') box.hidden=false;
+})();
+</script>
 
 <script>
 (function(){
